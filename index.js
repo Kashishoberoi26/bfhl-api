@@ -6,7 +6,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const OFFICIAL_EMAIL = "kashish0626.be23@chitkara.edu.in";
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AIzaSyBOA9CrCW_gfLPzy6rwg4eaQgBF0WJwrhA";
 
 // Middleware
 app.use(cors());
@@ -65,7 +65,7 @@ async function askAI(question) {
     throw new Error("AI service not configured");
   }
   const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
   const prompt = `Answer the following question in exactly one word. Do not add any punctuation, explanation, or extra text. Just one word.\n\nQuestion: ${question}`;
   const result = await model.generateContent(prompt);
   const text = result.response.text().trim();
